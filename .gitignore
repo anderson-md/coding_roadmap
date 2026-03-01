@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+.env
+
+# uv
+uv.lock
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+
+# macOS
+.DS_Store
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/

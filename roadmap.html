@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Coding Learning Roadmap</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0f1117;
+    color: #e2e8f0;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+  .header p { color: #94a3b8; font-size: 0.95rem; }
+  .progress-bar-container {
+    background: #1e293b;
+    border-radius: 99px;
+    height: 12px;
+    max-width: 500px;
+    margin: 1rem auto 0.4rem;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #60a5fa, #a78bfa);
+    border-radius: 99px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+  .progress-label {
+    text-align: center;
+    font-size: 0.82rem;
+    color: #64748b;
+    margin-bottom: 2rem;
+  }
+
+  /* ── Section dividers ── */
+  .section-label {
+    max-width: 780px;
+    margin: 2.2rem auto 0.6rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #475569;
+    padding-left: 4px;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #1e293b;
+  }
+
+  /* ── Phases ── */
+  .phase {
+    background: #1e293b;
+    border: 1px solid #2d3748;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.2rem;
+    max-width: 780px;
+    margin-left: auto;
+    margin-right: auto;
+    transition: border-color 0.2s;
+  }
+  .phase:hover { border-color: #4a5568; }
+  .phase.highlight { border-color: #7c3aed44; }
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .phase-icon { font-size: 1.6rem; flex-shrink: 0; }
+  .phase-meta { flex: 1; }
+  .phase-title { font-size: 1.1rem; font-weight: 600; color: #f1f5f9; }
+  .phase-subtitle { font-size: 0.82rem; color: #64748b; margin-top: 2px; }
+  .phase-badge {
+    font-size: 0.72rem; font-weight: 600;
+    padding: 3px 10px; border-radius: 99px; flex-shrink: 0;
+  }
+  .badge-now    { background: #1d4ed8; color: #bfdbfe; }
+  .badge-next   { background: #7c3aed; color: #ddd6fe; }
+  .badge-later  { background: #065f46; color: #a7f3d0; }
+  .badge-ai     { background: #831843; color: #fbcfe8; }
+  .badge-cap    { background: #78350f; color: #fde68a; }
+  .phase-progress {
+    font-size: 0.78rem; color: #94a3b8;
+    background: #0f1117; padding: 2px 8px; border-radius: 99px; flex-shrink: 0;
+  }
+  .collapse-icon {
+    color: #64748b; font-size: 0.9rem; transition: transform 0.2s; flex-shrink: 0;
+  }
+  .phase.collapsed .collapse-icon { transform: rotate(-90deg); }
+  .phase.collapsed .items-list    { display: none; }
+
+  /* ── Items ── */
+  .item {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    padding: 0.7rem 0.6rem; border-radius: 8px;
+    cursor: pointer; transition: background 0.15s; margin-bottom: 2px;
+  }
+  .item:hover { background: #0f1117; }
+  .item.done .item-text { text-decoration: line-through; color: #4a5568; }
+  .item.done .item-tag  { opacity: 0.4; }
+  .checkbox {
+    width: 20px; height: 20px;
+    border: 2px solid #334155; border-radius: 6px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s; margin-top: 1px;
+  }
+  .item.done .checkbox { background: linear-gradient(135deg, #60a5fa, #a78bfa); border-color: transparent; }
+  .item.done .checkbox::after { content: '✓'; color: white; font-size: 12px; font-weight: 700; }
+  .item-content { flex: 1; }
+  .item-text { font-size: 0.92rem; color: #cbd5e1; line-height: 1.4; }
+  .item-note { font-size: 0.78rem; color: #475569; margin-top: 2px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.4rem; }
+  .item-tag {
+    font-size: 0.68rem; font-weight: 600;
+    padding: 2px 7px; border-radius: 99px;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .tag-project  { background: #172554; color: #93c5fd; }
+  .tag-automate { background: #14532d; color: #86efac; }
+  .tag-upskill  { background: #3b0764; color: #d8b4fe; }
+  .tag-concept  { background: #1c1917; color: #a8a29e; border: 1px solid #44403c; }
+  .tag-ai       { background: #4c0519; color: #fda4af; }
+
+  /* ── Resources ── */
+  .resources {
+    margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #2d3748;
+  }
+  .resources-title {
+    font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; color: #475569; margin-bottom: 0.6rem;
+  }
+  .resource-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .resource-chip {
+    font-size: 0.78rem; padding: 4px 10px;
+    background: #0f1117; border: 1px solid #2d3748;
+    border-radius: 99px; color: #94a3b8; text-decoration: none;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .resource-chip:hover { border-color: #60a5fa; color: #60a5fa; }
+
+  /* ── Capstone ── */
+  .capstone {
+    background: linear-gradient(135deg, #1a1236 0%, #1e1b30 100%);
+    border: 1px solid #6d28d9;
+    border-radius: 16px; padding: 1.8rem;
+    max-width: 780px; margin: 0 auto 1.2rem;
+  }
+  .capstone-header {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 1.4rem;
+  }
+  .capstone-icon { font-size: 2rem; }
+  .capstone-title { font-size: 1.15rem; font-weight: 700; color: #e9d5ff; }
+  .capstone-subtitle { font-size: 0.82rem; color: #7c3aed; margin-top: 3px; }
+  .capstone-desc {
+    font-size: 0.9rem; color: #94a3b8; line-height: 1.65; margin-bottom: 1.2rem;
+  }
+  .capstone-desc strong { color: #c4b5fd; }
+  .milestone-list { list-style: none; }
+  .milestone {
+    display: flex; align-items: flex-start; gap: 0.8rem;
+    padding: 0.55rem 0; border-bottom: 1px solid #2d1f4e;
+    cursor: pointer;
+  }
+  .milestone:last-child { border-bottom: none; }
+  .milestone:hover .milestone-text { color: #e9d5ff; }
+  .milestone-num {
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+    background: #2d1f4e; border: 1px solid #6d28d9;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; font-weight: 700; color: #a78bfa; margin-top: 1px;
+    transition: all 0.15s;
+  }
+  .milestone.done .milestone-num {
+    background: linear-gradient(135deg, #7c3aed, #a78bfa);
+    border-color: transparent; color: white;
+  }
+  .milestone.done .milestone-num::after { content: '✓'; }
+  .milestone.done .milestone-text { text-decoration: line-through; color: #4a5568; }
+  .milestone-text { font-size: 0.9rem; color: #c4b5fd; line-height: 1.45; flex: 1; }
+  .milestone-sub { font-size: 0.78rem; color: #6d28d9; margin-top: 2px; }
+  .capstone-tech {
+    display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem;
+  }
+  .tech-chip {
+    font-size: 0.75rem; font-weight: 600;
+    padding: 3px 10px; border-radius: 99px;
+    background: #2d1f4e; color: #a78bfa; border: 1px solid #4c1d95;
+  }
+
+  .reset-btn {
+    display: block; margin: 2rem auto 0;
+    background: transparent; border: 1px solid #2d3748; color: #64748b;
+    padding: 8px 20px; border-radius: 8px; cursor: pointer;
+    font-size: 0.82rem; transition: all 0.15s;
+  }
+  .reset-btn:hover { border-color: #ef4444; color: #ef4444; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem;
+    justify-content: center; margin-bottom: 2rem;
+    font-size: 0.78rem; color: #64748b;
+  }
+  .legend-dot {
+    display: inline-block; width: 8px; height: 8px;
+    border-radius: 99px; margin-right: 4px; vertical-align: middle;
+  }
+
+  /* ── VS Code callout inside phase ── */
+  .callout {
+    background: #0f1117; border: 1px solid #2d3748; border-left: 3px solid #a78bfa;
+    border-radius: 8px; padding: 0.8rem 1rem; margin-bottom: 1rem;
+    font-size: 0.82rem; color: #94a3b8; line-height: 1.55;
+  }
+  .callout strong { color: #c4b5fd; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🗺️ My Coding Roadmap</h1>
+  <p>Intermediate → Projects · Automation · Agentic AI · Upskilling</p>
+  <div class="progress-bar-container">
+    <div class="progress-bar-fill" id="progressBar"></div>
+  </div>
+  <div class="progress-label" id="progressLabel">0 of 0 items completed</div>
+</div>
+
+<div class="legend">
+  <span><span class="legend-dot" style="background:#93c5fd"></span>Project</span>
+  <span><span class="legend-dot" style="background:#86efac"></span>Automation</span>
+  <span><span class="legend-dot" style="background:#d8b4fe"></span>Upskill</span>
+  <span><span class="legend-dot" style="background:#fda4af"></span>Agentic AI</span>
+  <span><span class="legend-dot" style="background:#a8a29e"></span>Concept</span>
+</div>
+
+<div id="roadmap"></div>
+<button class="reset-btn" id="resetBtn">↺ Reset all progress</button>
+
+<script>
+const phases = [
+  {
+    id: "p1",
+    icon: "🔧",
+    title: "Phase 1 — Solidify Your Foundation",
+    subtitle: "Weeks 1–4 · Fill gaps, build good habits",
+    badge: "now",
+    badgeLabel: "Start Here",
+    callout: null,
+    items: [
+      { id: "p1-1", text: "Pick one primary language and commit to it", note: "Python is ideal for automation + projects. JavaScript if you lean toward web apps.", tags: ["concept"] },
+      { id: "p1-2", text: "Learn version control with Git & GitHub", note: "Commit daily. Use branches, staging, and rollbacks — this becomes your safety net when using agentic AI.", tags: ["upskill", "concept"] },
+      { id: "p1-3", text: "Understand functions, classes, and modules deeply", note: "Go beyond syntax — focus on when and why to use each.", tags: ["upskill", "concept"] },
+      { id: "p1-4", text: "Build a small CLI tool for a personal task", note: "e.g. a file organizer, a to-do list, a word counter.", tags: ["project", "automate"] },
+      { id: "p1-5", text: "Learn to read error messages & use a debugger", note: "This single skill multiplies all your other learning — including your ability to review AI-generated code.", tags: ["upskill"] },
+    ],
+    resources: [
+      { label: "Python Docs Tutorial", url: "https://docs.python.org/3/tutorial/" },
+      { label: "Git + GitHub (The Odin Project)", url: "https://www.theodinproject.com/lessons/foundations-git-basics" },
+      { label: "Real Python", url: "https://realpython.com" },
+    ]
+  },
+  {
+    id: "p2",
+    icon: "⚙️",
+    title: "Phase 2 — Automate the Boring Stuff",
+    subtitle: "Weeks 3–8 · Quick wins at work and home",
+    badge: "next",
+    badgeLabel: "Up Next",
+    callout: null,
+    items: [
+      { id: "p2-1", text: "Automate file and folder management tasks", note: "Rename, sort, archive files with Python's os/pathlib/shutil.", tags: ["automate", "project"] },
+      { id: "p2-2", text: "Work with spreadsheets via code (openpyxl / pandas)", note: "Read, write, and transform Excel/CSV files programmatically.", tags: ["automate", "upskill"] },
+      { id: "p2-3", text: "Send automated emails or Slack/Teams messages", note: "smtplib, requests + webhooks. Very practical for work use.", tags: ["automate", "project"] },
+      { id: "p2-4", text: "Learn basic web scraping with requests + BeautifulSoup", note: "Pull data from websites automatically.", tags: ["automate", "upskill"] },
+      { id: "p2-5", text: "Schedule scripts to run automatically", note: "cron jobs on Mac/Linux, Task Scheduler on Windows.", tags: ["automate"] },
+    ],
+    resources: [
+      { label: "Automate the Boring Stuff (free)", url: "https://automatetheboringstuff.com" },
+      { label: "pandas docs", url: "https://pandas.pydata.org/docs/" },
+      { label: "requests library", url: "https://requests.readthedocs.io" },
+    ]
+  },
+  {
+    id: "p3",
+    icon: "🏗️",
+    title: "Phase 3 — Build Real Projects",
+    subtitle: "Weeks 6–14 · Ship something you're proud of",
+    badge: "next",
+    badgeLabel: "Up Next",
+    callout: null,
+    items: [
+      { id: "p3-1", text: "Build a full web app (Flask or FastAPI backend)", note: "A simple CRUD app — tasks, notes, expense tracker.", tags: ["project", "upskill"] },
+      { id: "p3-2", text: "Learn SQL basics and connect a database to your app", note: "SQLite to start. Understand SELECT, INSERT, JOIN.", tags: ["upskill", "project"] },
+      { id: "p3-3", text: "Add a simple frontend with HTML/CSS + JavaScript", note: "Or use a framework like Vue or React if you want to go deeper.", tags: ["project", "upskill"] },
+      { id: "p3-4", text: "Deploy a project publicly", note: "Render, Railway, or Vercel — free tiers available. Big confidence boost.", tags: ["project"] },
+      { id: "p3-5", text: "Build an API-powered app using a public API", note: "Weather, Spotify, NASA, Reddit — pick what interests you.", tags: ["project", "upskill"] },
+    ],
+    resources: [
+      { label: "FastAPI Docs", url: "https://fastapi.tiangolo.com" },
+      { label: "SQLite Tutorial", url: "https://www.sqlitetutorial.net" },
+      { label: "Render (free deploy)", url: "https://render.com" },
+    ]
+  },
+  {
+    id: "p4",
+    icon: "🤖",
+    title: "Phase 4 — Agentic AI in VS Code",
+    subtitle: "Weeks 8–16 · Use AI as a skilled coding partner, not a chatbot",
+    badge: "ai",
+    badgeLabel: "AI Skills",
+    callout: "You took the TalkPython Agentic AI course (Cursor-focused). This phase translates every concept directly to VS Code using Cline + Claude Code — no migration needed.",
+    items: [
+      { id: "p4-1", text: "Install Cline in VS Code — your Cursor equivalent", note: "Cline (VS Marketplace) gives you Plan/Act modes, full file access, terminal control, and Claude integration via your Anthropic API key. It's the closest Cursor analog for VS Code.", tags: ["ai", "upskill"] },
+      { id: "p4-2", text: "Install the official Claude Code extension for VS Code", note: "Anthropic's own VS Code extension. Install the CLI (npm install -g @anthropic-ai/claude-code), then run 'claude' in your terminal — it auto-installs the extension. Best for longer autonomous tasks.", tags: ["ai", "upskill"] },
+      { id: "p4-3", text: "Understand the 3-tier AI tooling hierarchy for VS Code", note: "Autocomplete (Copilot inline) → Supervised Agent (Cline, Plan/Act mode) → Autonomous Agent (Claude Code CLI). Use the right level for the right task.", tags: ["ai", "concept"] },
+      { id: "p4-4", text: "Create a custom instructions file (your equivalent of Cursor Rules)", note: "In Cline: Settings → Custom Instructions. In Claude Code: create a CLAUDE.md file at project root. This teaches the AI your coding style, preferred tools (uv not pip, ruff, etc.), project conventions. See Michael Kennedy's rules in the course repo for inspiration.", tags: ["ai", "upskill"] },
+      { id: "p4-5", text: "Practice the Plan-first workflow before any major feature", note: "Ask the AI to write a plan to a /plans folder — never straight to code. Review it, tweak it, then say 'implement phase 1'. This is the #1 workflow from the TalkPython course, and it works identically in Cline.", tags: ["ai", "concept"] },
+      { id: "p4-6", text: "Use Git as your safety net — commit at every AI checkpoint", note: "Stage changes, commit frequently (use the AI's suggested commit messages), and rollback confidently. This is what lets you work fearlessly with agents.", tags: ["ai", "upskill"] },
+      { id: "p4-7", text: "Manage context windows consciously", note: "Start new chats between major phases. Keep AI conversations focused on one step at a time. Watch the context % meter in Cline. This directly maps to the course's 'short temporary chats' principle.", tags: ["ai", "concept"] },
+      { id: "p4-8", text: "Register docs for lesser-known libraries the AI doesn't know", note: "In Cline: add documentation URLs in context. In Claude Code: paste relevant docs inline or use @url references. This maps directly to the 'Read the Docs' chapter in the course.", tags: ["ai", "upskill"] },
+      { id: "p4-9", text: "Use AI to enhance an existing codebase, not just greenfield projects", note: "Point the AI at a legacy script or old project. Ask it to refactor, add tests, or add a new feature following existing patterns. Often easier than new projects — the code itself is the best guide.", tags: ["ai", "project"] },
+      { id: "p4-10", text: "Explore MCP (Model Context Protocol) servers with Claude", note: "MCP lets Claude connect to external tools: databases, APIs, file systems, internal docs. Start with a simple MCP server to understand the pattern — this is where real force multiplication happens for work automation.", tags: ["ai", "automate", "upskill"] },
+      { id: "p4-11", text: "Build one small tool entirely with an agentic workflow", note: "Pick a real work pain point. Write a README spec, ask AI to make a plan, implement phase by phase. Track what guidance it needed and refine your rules/instructions file from that experience.", tags: ["ai", "project", "automate"] },
+    ],
+    resources: [
+      { label: "Cline (VS Marketplace)", url: "https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev" },
+      { label: "Claude Code Docs", url: "https://docs.anthropic.com/en/docs/claude-code/overview" },
+      { label: "Claude Code VS Code Extension", url: "https://code.claude.com/docs/en/vs-code" },
+      { label: "Course Repo + Kennedy's Rules", url: "https://github.com/talkpython/agentic-ai-for-python-course" },
+      { label: "MCP Quickstart", url: "https://modelcontextprotocol.io/quickstart" },
+    ]
+  },
+  {
+    id: "p5",
+    icon: "🧠",
+    title: "Phase 5 — Level Up Your Craft",
+    subtitle: "Ongoing · Think like a senior developer",
+    badge: "later",
+    badgeLabel: "Later",
+    callout: null,
+    items: [
+      { id: "p5-1", text: "Learn software design patterns (SOLID, DRY, MVC)", note: "Not memorization — learn to recognize when to apply them. Also essential for writing good AI prompts ('Follow SOLID principles here').", tags: ["upskill", "concept"] },
+      { id: "p5-2", text: "Write tests for your code (pytest or unittest)", note: "Start with simple unit tests. This also lets AI self-verify its own output — a game-changer for agentic workflows.", tags: ["upskill"] },
+      { id: "p5-3", text: "Contribute to an open-source project", note: "Even small doc fixes count. Great for learning real codebases — and great AI practice (ask it to explain an unfamiliar codebase).", tags: ["upskill", "project"] },
+      { id: "p5-4", text: "Learn about APIs, REST, and authentication (JWT/OAuth)", note: "Foundational for almost every modern app.", tags: ["upskill", "concept"] },
+      { id: "p5-5", text: "Explore a specialization that excites you", note: "Data science, ML, DevOps, mobile, game dev — go where curiosity leads. Agentic AI makes previously-intimidating specializations much more accessible.", tags: ["upskill", "project"] },
+    ],
+    resources: [
+      { label: "Refactoring Guru (Design Patterns)", url: "https://refactoring.guru/design-patterns" },
+      { label: "pytest docs", url: "https://docs.pytest.org" },
+      { label: "First Contributions (OSS)", url: "https://firstcontributions.github.io" },
+    ]
+  }
+];
+
+const capstoneId = "cap";
+const capstone = {
+  title: "Capstone Project — Intelligent Work Automation Tool",
+  subtitle: "End-to-end project that tests every skill in the roadmap",
+  desc: `Build a <strong>personal automation dashboard</strong> — a web-based tool that lets you manage, trigger, and monitor your collection of automation scripts, with an AI assistant baked in that can help you write new ones on demand. This single project exercises all five phases: Python fundamentals, file/data automation, a real web app backend, AI-assisted development, and professional craft. Inspired by the GittyUp approach from the TalkPython course — spec it out first, build phase by phase with agentic AI.`,
+  milestones: [
+    { id: "cap-1", text: "Write a README spec (2–3 pages): what it does, who uses it, core features", sub: "Phase 1 skill: planning & documentation" },
+    { id: "cap-2", text: "Ask Claude to generate a phased implementation plan — review and approve before any code", sub: "Phase 4 skill: plan-first agentic workflow" },
+    { id: "cap-3", text: "Build the core: a FastAPI backend that can list, run, and log your automation scripts", sub: "Phase 3 skill: web app + backend" },
+    { id: "cap-4", text: "Add a simple frontend dashboard (HTML/JS or Vue) showing script status and logs", sub: "Phase 3 skill: frontend" },
+    { id: "cap-5", text: "Add a SQLite database to store script metadata, run history, and outputs", sub: "Phase 3 skill: database" },
+    { id: "cap-6", text: "Integrate a /ai endpoint powered by Claude API: user describes a task, Claude writes a script", sub: "Phase 4 skill: Claude API + MCP integration" },
+    { id: "cap-7", text: "Add a scheduling layer: trigger scripts on a cron schedule or webhook", sub: "Phase 2 skill: automation" },
+    { id: "cap-8", text: "Write pytest tests for the backend; use Cline/Claude Code to generate them", sub: "Phase 5 skill: testing with AI assistance" },
+    { id: "cap-9", text: "Deploy it (Render or Railway) and use it daily for 2 weeks", sub: "Phase 3 skill: deployment + real-world validation" },
+    { id: "cap-10", text: "Refactor one section using AI after deployment, following your custom rules file", sub: "Phase 4 skill: AI-assisted refactoring of existing code" },
+  ],
+  tech: ["Python 3.12+", "FastAPI", "SQLite", "Claude API", "Cline / Claude Code", "uv", "ruff", "pytest", "HTML/JS", "Git", "Render/Railway"]
+};
+
+const tagMap = {
+  project:  { label: "Project",  cls: "tag-project" },
+  automate: { label: "Automate", cls: "tag-automate" },
+  upskill:  { label: "Upskill",  cls: "tag-upskill" },
+  concept:  { label: "Concept",  cls: "tag-concept" },
+  ai:       { label: "AI",       cls: "tag-ai" },
+};
+
+function getState() {
+  try { return JSON.parse(localStorage.getItem("roadmap_state_v2") || "{}"); } catch { return {}; }
+}
+function saveState(s) {
+  try { localStorage.setItem("roadmap_state_v2", JSON.stringify(s)); } catch {}
+}
+
+function toggleItem(id) {
+  const s = getState(); s[id] = !s[id]; saveState(s); render();
+}
+function togglePhase(id) {
+  document.getElementById(id).classList.toggle("collapsed");
+}
+
+function totalItems() {
+  const p = phases.reduce((a, ph) => a + ph.items.length, 0);
+  return p + capstone.milestones.length;
+}
+function doneCount(s) {
+  const p = phases.reduce((a, ph) => a + ph.items.filter(i => s[i.id]).length, 0);
+  const c = capstone.milestones.filter(m => s[m.id]).length;
+  return p + c;
+}
+
+function render() {
+  const s = getState();
+  const total = totalItems();
+  const done  = doneCount(s);
+  const pct   = total ? Math.round((done/total)*100) : 0;
+  document.getElementById("progressBar").style.width = pct + "%";
+  document.getElementById("progressLabel").textContent = `${done} of ${total} items completed (${pct}%)`;
+
+  const container = document.getElementById("roadmap");
+  const collapsed = {};
+  phases.forEach(p => {
+    const el = document.getElementById(p.id);
+    if (el) collapsed[p.id] = el.classList.contains("collapsed");
+  });
+
+  let html = `<div class="section-label">📚 Learning Phases</div>`;
+
+  html += phases.map(phase => {
+    const pDone = phase.items.filter(i => s[i.id]).length;
+    const col   = collapsed[phase.id] ? "collapsed" : "";
+    const hlt   = phase.id === "p4" ? "highlight" : "";
+    return `
+    <div class="phase ${col} ${hlt}" id="${phase.id}">
+      <div class="phase-header" onclick="togglePhase('${phase.id}')">
+        <div class="phase-icon">${phase.icon}</div>
+        <div class="phase-meta">
+          <div class="phase-title">${phase.title}</div>
+          <div class="phase-subtitle">${phase.subtitle}</div>
+        </div>
+        <span class="phase-badge badge-${phase.badge}">${phase.badgeLabel}</span>
+        <span class="phase-progress">${pDone}/${phase.items.length}</span>
+        <span class="collapse-icon">▾</span>
+      </div>
+      <div class="items-list">
+        ${phase.callout ? `<div class="callout"><strong>📌 VS Code note:</strong> ${phase.callout}</div>` : ''}
+        ${phase.items.map(item => {
+          const done = s[item.id];
+          return `
+          <div class="item ${done ? 'done' : ''}" onclick="toggleItem('${item.id}')">
+            <div class="checkbox"></div>
+            <div class="item-content">
+              <div class="item-text">${item.text}</div>
+              ${item.note ? `<div class="item-note">${item.note}</div>` : ''}
+              <div class="tag-row">${item.tags.map(t => `<span class="item-tag ${tagMap[t].cls}">${tagMap[t].label}</span>`).join('')}</div>
+            </div>
+          </div>`;
+        }).join('')}
+        <div class="resources">
+          <div class="resources-title">📚 Resources</div>
+          <div class="resource-chips">
+            ${phase.resources.map(r => `<a class="resource-chip" href="${r.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${r.label}</a>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Capstone
+  const capMileDone = capstone.milestones.filter(m => s[m.id]).length;
+  html += `<div class="section-label">🏆 Capstone Project</div>
+  <div class="capstone">
+    <div class="capstone-header">
+      <div class="capstone-icon">🚀</div>
+      <div>
+        <div class="capstone-title">${capstone.title}</div>
+        <div class="capstone-subtitle">${capstone.subtitle} &nbsp;·&nbsp; ${capMileDone}/${capstone.milestones.length} milestones</div>
+      </div>
+    </div>
+    <div class="capstone-desc">${capstone.desc}</div>
+    <ul class="milestone-list">
+      ${capstone.milestones.map((m, i) => {
+        const done = s[m.id];
+        return `<li class="milestone ${done ? 'done' : ''}" onclick="toggleItem('${m.id}')">
+          <div class="milestone-num">${done ? '' : i+1}</div>
+          <div>
+            <div class="milestone-text">${m.text}</div>
+            <div class="milestone-sub">${m.sub}</div>
+          </div>
+        </li>`;
+      }).join('')}
+    </ul>
+    <div class="capstone-tech">
+      ${capstone.tech.map(t => `<span class="tech-chip">${t}</span>`).join('')}
+    </div>
+  </div>`;
+
+  container.innerHTML = html;
+}
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (confirm("Reset all progress? This cannot be undone.")) {
+    try { localStorage.removeItem("roadmap_state_v2"); } catch {}
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
