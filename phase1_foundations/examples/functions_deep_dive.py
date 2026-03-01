@@ -12,6 +12,12 @@ def demo_args_kwargs(*args, **kwargs):
     TODO: Print args and kwargs in a readable way.
     Then call this function a few different ways to see what you get.
     """
+    for arg in args:
+        print(f"arg: {arg}")
+    
+    for i in kwargs:
+        print(f"kwarg {i}: {kwargs[i]}")
+        
     pass
 
 
